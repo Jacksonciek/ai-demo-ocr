@@ -1,229 +1,127 @@
-# 🤖 AI OCR Suite - Demo Application
+# 🤖 AI OCR Suite – Static Demo
 
-Demo aplikasi sistem AI OCR terintegrasi dengan WhatsApp untuk automasi customer service, document processing, dan payment verification.
+Versi demo **100% frontend dan statis** dari AI OCR Suite: chatbot RAG via WhatsApp, OCR dokumen, verifikasi pembayaran, dan manajemen tiket. Tidak butuh API key, tidak ada backend, dan bisa di-deploy ke Netlify sebagai situs statis.
 
-## 🎯 Fitur Utama
+> **Demo mode.** Pengunjung tidak mengetik bebas. Mereka memilih dari skenario yang sudah disiapkan, lalu melihat cara aplikasinya bekerja. Versi aslinya memakai OpenAI API dan backend.
 
-- ✅ **Upload & OCR** - Upload dokumen dengan status tracking real-time
-- 💬 **RAG Chatbot** - Chatbot dengan akses ke knowledge base dokumen
-- 📱 **WhatsApp Integration** - Simulasi bot WhatsApp untuk customer interaction
-- 📄 **Document Management** - Kelola dan browse dokumen dengan OCR results
-- ⏳ **Task Management** - Handle customer complaints, returns, dan follow-ups
-- 💳 **Payment Verification** - OCR otomatis untuk verifikasi bukti pembayaran
-- 📊 **Dashboard Analytics** - Overview KPI dan quick actions
+## Isi demo
 
-## 🚀 Cara Menjalankan
+| Halaman | Yang bisa dicoba |
+|---|---|
+| **AI Smart Chatbot** | 6 contoh pertanyaan (chip). Bot menjawab dengan indikator mengetik dan teks yang muncul bertahap. Setiap jawaban punya tombol **Lihat sumber** yang membuka PDF di halaman yang dikutip. Skenario retur, bukti bayar, dan custom order juga membuat task, payment, atau follow-up baru. |
+| **Knowledge Base** | Daftar 4 PDF bawaan dengan viewer. Upload dinonaktifkan. |
+| **OCR** | 3 contoh dokumen (invoice, struk, bukti transfer) dengan hasil ekstraksi yang sudah disiapkan. Upload dinonaktifkan. |
+| **Documents** | Daftar dokumen, tabel hasil OCR invoice, dan bukti pembayaran dengan Accept/Reject. |
+| **Pending Tasks / Follow Up** | Resolve dan Mark Done untuk tiket, termasuk tiket yang dibuat dari chatbot. |
+| **Settings** | Pengaturan (hanya tampilan) dan tombol **Reset demo**. |
 
-### Langkah 1: Download File
-Download file `index.html` dari artifact di atas.
+Semua perubahan pengunjung (accept/reject, tiket baru, dll.) disimpan di `localStorage` browser masing-masing. Tombol **↺ Reset demo** di navbar mengembalikan data ke kondisi awal.
 
-### Langkah 2: Buka di Browser
-Double-click file `index.html` atau drag & drop ke browser Anda.
+> Semua PDF di `knowledge/` dan `samples/` adalah **dokumen contoh dengan data fiktif**, dibuat oleh `scripts/make-pdfs.mjs`.
 
-**Selesai!** ✨ Tidak perlu install dependencies, build tools, atau server.
+## Menjalankan di lokal
 
-## 📱 Responsive Design
+Tidak ada dependency dan tidak ada build step. Karena memakai ES modules dan memuat file JSON, aplikasi harus dibuka lewat web server (membuka `index.html` langsung dengan `file://` tidak akan jalan).
 
-- **Mobile** (≤768px): Hamburger menu, sidebar drawer, stacked layouts
-- **Tablet** (769-1024px): Collapsible sidebar, two-column layouts
-- **Desktop** (≥1025px): Full sidebar, multi-column grids
+Pilih salah satu:
 
-## 📖 Panduan Demo - 4 Case UI
-
-### **Case #1: User Ingin Bertanya**
-*Scenario: Customer ingin tanya harga produk*
-
-**Langkah-langkah:**
-1. Buka halaman **Chatbot** dari sidebar
-2. Perhatikan ada 2 panel: **Regular Chatbot** (kiri) dan **WhatsApp Simulator** (kanan)
-3. Di panel **Regular Chatbot**, ketik:
-   ```
-   Harga barang A berapa ya?
-   ```
-4. Tekan Enter atau klik tombol **Send**
-5. ✅ **Hasil**: Bot akan menjawab dengan citation dari dokumen:
-   ```
-   "Berdasarkan dokumen Catalog A (hal. 3), 
-   harga barang A adalah Rp 150.000"
-   ```
-
-**Penjelasan:** Ini menunjukkan RAG (Retrieval Augmented Generation) - bot mencari informasi dari knowledge base dan memberikan jawaban dengan referensi dokumen.
-
----
-
-### **Case #2: User Ingin Retur Barang**
-*Scenario: Customer komplain barang rusak dan mau retur*
-
-**Langkah-langkah:**
-1. Buka halaman **Chatbot** dari sidebar
-2. Di panel **WhatsApp Simulator** (sebelah kanan), klik tombol:
-   ```
-   🔄 Retur Barang (Case #2)
-   ```
-3. 💬 **Flow Chat WhatsApp akan berjalan otomatis:**
-   - Bot: "Halo! Anda ingin melakukan retur barang?"
-   - Customer: "Ya, benar"
-   - Bot: "Baik, silakan kirim foto barang yang rusak/bermasalah"
-   
-4. Klik tombol **📎** (attach) di bawah WhatsApp chat
-5. Upload foto/image apapun (simulasi foto barang rusak)
-6. ✅ **Hasil**: 
-   - Bot konfirmasi foto diterima
-   - Tiket retur dibuat otomatis
-   - Alert muncul: "Silakan buka menu Pending Tasks"
-
-7. **Lanjut ke Admin Panel:**
-   - Buka menu **Pending Tasks** dari sidebar
-   - Lihat tiket baru: "Retur Barang - Item Rusak (WhatsApp)"
-   - Klik tombol **🤖 Process with AI**
-   - Status berubah: `pending` → `processing` → `resolved`
-   - Customer otomatis di-notify (simulasi)
-
-**Penjelasan:** Flow lengkap dari customer complaint di WhatsApp sampai admin handling dengan AI assistance.
-
----
-
-### **Case #3: User Kirim Bukti Pembayaran**
-*Scenario: Bot nagih invoice, customer upload bukti transfer*
-
-**Langkah-langkah:**
-1. Buka halaman **Chatbot** dari sidebar
-2. Di panel **WhatsApp Simulator**, klik tombol:
-   ```
-   💰 Kirim Bukti Bayar (Case #3)
-   ```
-3. 💬 **Flow Chat WhatsApp akan berjalan:**
-   - Bot: "Halo! Invoice #INV-2024-005 sebesar Rp 1.500.000 belum terbayar"
-   - Bot: "Mohon segera melakukan pembayaran dan kirim bukti transfer"
-   - Customer: "Baik, saya sudah transfer"
-   - Bot: "Terima kasih! Silakan kirim bukti pembayaran"
-
-4. Klik tombol **📎** (attach)
-5. Upload file (PDF/image) sebagai bukti transfer
-6. ✅ **Hasil**:
-   - Bot: "Bukti pembayaran diterima! Sedang diproses AI OCR..."
-   - Bot: "✅ Pembayaran terverifikasi! Status: PAID"
-   - Alert: "Silakan buka menu Payments"
-
-7. **Lanjut ke Admin Panel:**
-   - Buka menu **Payments** dari sidebar
-   - Lihat payment baru dengan status **paid** ✅
-   - Invoice otomatis ter-update di database (simulasi)
-
-**Penjelasan:** Full automation - dari customer upload bukti bayar, OCR extract data, verify amount, update invoice status, semua otomatis!
-
----
-
-### **Case #4: Pertanyaan yang Tidak Bisa Dijawab Bot**
-*Scenario: Customer tanya hal kompleks yang bot belum ditraining*
-
-**Langkah-langkah:**
-1. Buka halaman **Chatbot** dari sidebar
-2. Di panel **Regular Chatbot**, ketik pertanyaan kompleks/panjang:
-   ```
-   Saya mau custom order dengan spesifikasi khusus, 
-   desain sendiri, dan nego harga untuk bulk order 1000 pcs. 
-   Bisa diatur?
-   ```
-3. Tekan Enter atau klik **Send**
-4. ✅ **Hasil**: 
-   - Bot: "🤔 Maaf, pertanyaan ini cukup kompleks..."
-   - Bot: "✅ Tiket #FU-xxxxx telah dibuat!"
-   - Bot: "👉 Tim support akan menghubungi dalam 1x24 jam"
-   - Alert muncul: "Silakan buka menu Follow Up"
-
-5. **Lanjut ke Admin Panel:**
-   - Buka menu **Follow Up** dari sidebar
-   - Lihat tiket baru dengan pertanyaan customer
-   - Badge: **needs attention** 🔔
-   - Admin bisa klik **💬 Open in Chatbot** untuk reply manual
-   - Atau klik **✅ Mark Done** setelah selesai handle
-
-**Penjelasan:** Graceful degradation - bot tahu limitnya, escalate ke human, dan create proper ticket untuk tracking.
-
----
-
-## 🎨 Additional Features
-
-### Dashboard
-- **KPI Cards**: Total docs, processed, pending tasks, unverified payments
-- **Quick Actions**: Jump langsung ke setiap flow
-- **Recent Uploads**: Preview dokumen terbaru
-
-### Upload Page
-- Drag & drop file upload
-- Status tracking: `queued` → `processing` → `success`
-- Batch upload support
-
-### Documents
-- List semua dokumen dengan filter
-- Click untuk detail view
-- OCR results preview
-- Download & delete actions
-
-### Payments Management
-- List semua bukti pembayaran
-- Status: `unverified` | `processing` | `paid` | `rejected`
-- Manual actions: Run OCR, Mark as Paid, Reject
-- Invoice matching & auto-update
-
-### Settings
-- WhatsApp integration toggle
-- OCR preferences (language, auto-process)
-- Notification settings
-
-## 🔧 Technical Stack
-
-- **Frontend**: Pure HTML5, CSS3, Vanilla JavaScript
-- **Design**: Apple-inspired, responsive, mobile-first
-- **No Dependencies**: Tidak perlu npm, webpack, atau build tools
-- **Offline Ready**: Bisa jalan tanpa internet setelah load pertama
-
-## 🎯 Use Cases
-
-1. **E-commerce**: Handle returns, complaints, payment verification
-2. **Customer Service**: Automated FAQ, ticket management
-3. **Document Processing**: Invoice OCR, receipt parsing
-4. **WhatsApp Business**: Bot integration untuk customer interaction
-
-## 📊 Data Flow
-
-```
-Customer (WhatsApp) 
-    ↓
-AI Chatbot (filter & route)
-    ↓
-├─→ RAG Answer (Case #1)
-├─→ Create Task → Pending Tasks → Admin Process (Case #2)
-├─→ OCR Payment → Auto Verify → Update Invoice (Case #3)
-└─→ Create Ticket → Follow Up → Manual Handle (Case #4)
+```powershell
+python -m http.server 5173
 ```
 
-## ⚠️ Important Notes
+```powershell
+npx serve .
+```
 
-- **Demo Only**: Semua data di-mock, tidak ada real backend
-- **Simulasi**: File upload, OCR, dan AI processing di-simulate dengan setTimeout
-- **Persistence**: Data hilang saat refresh (stored in memory only)
+Lalu buka http://localhost:5173.
 
-## 🚧 Production Roadmap
+## Deploy ke Netlify
 
-Untuk implementasi real:
-- [ ] Backend API (Node.js/Python)
-- [ ] Real OCR Engine (Tesseract/Google Vision)
-- [ ] Vector Database untuk RAG (Pinecone/Weaviate)
-- [ ] WhatsApp Business API integration
-- [ ] PostgreSQL/MongoDB untuk persistence
-- [ ] Redis untuk queue management
-- [ ] Authentication & Authorization
-- [ ] Cloudinary untuk file storage
-- [ ] WebSocket untuk real-time updates
+Konfigurasinya sudah ada di `netlify.toml` (tanpa build command, publish directory = root repo).
 
-## 📞 Support
+**Lewat Git (disarankan)**
+1. Push branch `static-demo` ke GitHub.
+2. Di Netlify: **Add new site → Import an existing project**, lalu pilih repo ini.
+3. Pilih branch `static-demo`. Build command biarkan kosong dan publish directory `.` (otomatis terbaca dari `netlify.toml`).
+4. Klik **Deploy**.
 
-Untuk pertanyaan atau feedback:
-- Email: support@example.com
-- WhatsApp: +62 xxx-xxxx-xxxx
+**Lewat drag & drop**: buka https://app.netlify.com/drop, lalu seret folder repo ini (tanpa folder `.git`).
 
----
+**Lewat CLI**:
 
-**Made with ❤️ for AI OCR Suite Demo**
+```powershell
+npx netlify-cli deploy --prod --dir .
+```
+
+Routing memakai hash (`#chatbot`, `#documents`, …), jadi tidak perlu redirect SPA. `netlify.toml` juga memasang Content-Security-Policy dengan `connect-src 'self'`, sehingga halaman memang tidak bisa memanggil server lain.
+
+## Bedanya dengan versi asli
+
+| | Versi asli | Static demo |
+|---|---|---|
+| Chatbot | Pertanyaan bebas, dijawab OpenAI API dengan RAG atas dokumen yang di-upload | Pertanyaan pilihan, jawaban disiapkan di `data/demo-scenarios.json` |
+| Knowledge base | Upload PDF, diindeks di backend/vector DB | 4 PDF bawaan di `knowledge/` |
+| OCR | Upload file, OCR di backend | 3 contoh dengan output yang sudah disiapkan (`data/ocr-samples.json`) |
+| Data | Database di backend | `data/seed.json` + `localStorage` |
+| WhatsApp | WhatsApp Business API | Simulator di browser |
+| API key / backend | Diperlukan | Tidak ada |
+
+## Menambah atau mengubah use case chatbot
+
+Semua skenario ada di **`data/demo-scenarios.json`**. Tambahkan objek baru ke array `scenarios`:
+
+```json
+{
+  "id": "cek-stok",
+  "label": "📦 Cek Stok",
+  "question": "Barang B masih ada stoknya?",
+  "answer": "Menurut **Catalog A (hal. 3)**, Barang B tersedia dengan harga **Rp 250.000**.",
+  "sources": [
+    { "file": "knowledge/Katalog_Produk_A.pdf", "title": "Catalog A", "page": 3 }
+  ]
+}
+```
+
+| Field | Keterangan |
+|---|---|
+| `id` | Unik, huruf kecil dan tanda hubung. |
+| `label` | Teks tombol/chip. |
+| `question` | Ditampilkan sebagai bubble user. |
+| `answer` | String, atau array untuk percakapan beberapa langkah. Item string = pesan bot, `{ "user": "..." }` = pesan user (misalnya `"[📷 foto.jpg]"`). Gunakan `**teks**` untuk tebal. |
+| `sources` | Daftar sumber `{ file, title, page }`. Tombol "Lihat sumber" muncul di pesan bot terakhir. |
+| `action` (opsional) | Efek samping setelah jawaban: `createReturnTask`, `createPayment`, atau `createFollowup`. |
+
+Untuk menambah dokumen knowledge base:
+1. Taruh PDF di `knowledge/`.
+2. Daftarkan di array `documents` dalam `demo-scenarios.json` (`file`, `title`, `pages`, `description`).
+
+PDF contoh bisa dibuat ulang dengan:
+
+```powershell
+node scripts/make-pdfs.mjs
+```
+
+Contoh OCR diatur di `data/ocr-samples.json`, dan data awal dokumen/task/payment di `data/seed.json`.
+
+## Struktur
+
+```
+index.html              kerangka halaman (navbar, sidebar, modal PDF)
+css/styles.css          gaya asli + tambahan demo mode
+js/main.js              routing, aksi, boot
+js/chat.js              mesin chatbot terskrip
+js/pages.js             render tiap halaman
+js/store.js             data awal + localStorage + reset
+js/ui.js                toast dan viewer PDF
+js/util.js              helper
+data/                   seed, skenario chatbot, contoh OCR
+knowledge/              PDF knowledge base (contoh, fiktif)
+samples/                PDF contoh untuk OCR (fiktif)
+scripts/make-pdfs.mjs   generator PDF contoh (tanpa dependency)
+netlify.toml            konfigurasi Netlify
+```
+
+## Catatan
+
+- Viewer PDF memakai viewer bawaan browser lewat `<iframe>` dan `#page=N`. Di beberapa browser mobile (terutama Android Chrome), PDF di iframe tidak tampil; pakai tombol **Buka di tab baru**.
+- Data hilang hanya kalau `localStorage` dibersihkan atau tombol Reset demo ditekan.
