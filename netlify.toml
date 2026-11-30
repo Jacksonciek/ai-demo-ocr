@@ -1,0 +1,30 @@
+# Static demo: no build step, the repository root is the site.
+[build]
+  publish = "."
+  command = ""
+
+# Routing uses URL hashes (#chatbot, #documents, ...), so no SPA rewrite is needed.
+# A catch-all "/* /index.html 200" would also hide missing JSON/PDF files behind HTML.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# CSP only on the HTML page (applying it to PDFs can break the browser's PDF viewer).
+[[headers]]
+  for = "/"
+  [headers.values]
+    # connect-src 'self' guarantees the page can only fetch its own static files (no OpenAI/backend).
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'self'"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'self'; object-src 'none'; connect-src 'self'; base-uri 'self'"
+
+[[headers]]
+  for = "/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
