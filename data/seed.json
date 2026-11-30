@@ -1,0 +1,26 @@
+{
+  "documents": [
+    { "id": "1", "title": "Invoice_2024_001.pdf", "status": "ocr-success", "size": "2.4 MB", "date": "2024-11-08", "type": "pdf" },
+    { "id": "2", "title": "Contract_Draft.pdf", "status": "processing", "size": "1.8 MB", "date": "2024-11-09", "type": "pdf" },
+    { "id": "3", "title": "Receipt_Store_A.jpg", "status": "ocr-success", "size": "890 KB", "date": "2024-11-10", "type": "jpg" },
+    { "id": "4", "title": "Catalog_Products.pdf", "status": "queued", "size": "5.2 MB", "date": "2024-11-10", "type": "pdf" },
+    { "id": "5", "title": "Payment_Proof_123.png", "status": "unverified", "size": "1.1 MB", "date": "2024-11-10", "type": "png" }
+  ],
+  "ocrInvoices": [
+    { "id": "oi1", "no": 1, "file": "Invoice_2024_001.pdf", "invoiceNo": "INV-2024-001", "date": "2024-11-10", "total": 1500000, "status": "pending" },
+    { "id": "oi2", "no": 2, "file": "Receipt_Store_A.jpg", "invoiceNo": "INV-2024-003", "date": "2024-11-08", "total": 850000, "status": "accepted" }
+  ],
+  "tasks": {
+    "pending": [
+      { "id": "t1", "type": "return", "title": "Barang Rusak - Item #A123", "customer": "John Doe", "date": "2024-11-09", "status": "pending" },
+      { "id": "t3", "type": "return", "title": "Ukuran Salah", "customer": "Bob Wilson", "date": "2024-11-10", "status": "pending" }
+    ],
+    "followup": [
+      { "id": "f1", "title": "Custom Order Request", "customer": "Michael Chen", "date": "2024-11-08" }
+    ]
+  },
+  "payments": [
+    { "id": "p1", "invoiceId": "INV-2024-001", "customer": "John Doe", "amount": 1500000, "fileName": "bukti_bayar_001.jpg", "status": "unverified", "date": "2024-11-09" },
+    { "id": "p3", "invoiceId": "INV-2024-003", "customer": "Bob Wilson", "amount": 850000, "fileName": "payment_123.png", "status": "paid", "date": "2024-11-08" }
+  ]
+}
