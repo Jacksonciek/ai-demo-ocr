@@ -3,6 +3,7 @@ import { loadJSON, today, uid, esc } from './util.js';
 import { toast, openPdf, closePdf } from './ui.js';
 import { initChat, renderChatPage, afterRender, ask, resetChat } from './chat.js';
 import * as pages from './pages.js';
+import { initTour, openTour } from './tour.js';
 
 const main = document.getElementById('mainContent');
 let kbIndex = 0;
@@ -82,6 +83,7 @@ const actions = {
     resetStore(); resetChat(); kbIndex = 0; render(); toast('↺ Demo direset ke data awal.');
   },
   'chat-reset': () => resetChat(),
+  'open-tour': () => openTour(),
   ask: (el) => ask(el.dataset.id),
   'open-source': (el) => openPdf({ file: el.dataset.file, title: el.dataset.title, page: Number(el.dataset.page) || 1 }),
   'close-pdf': () => closePdf(),
@@ -135,6 +137,7 @@ window.addEventListener('hashchange', () => { closePdf(); render(); window.scrol
     pages.setContent(scenarios, samples);
     initChat(scenarios, chatAction);
     render();
+    initTour();
   } catch (err) {
     console.error(err);
     main.innerHTML = `<div class="card"><div class="card-title">Gagal memuat data demo</div>

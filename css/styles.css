@@ -132,6 +132,21 @@ tbody td:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}
 .toast button{background:rgba(255,255,255,.15);color:#fff;border:none;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px;white-space:nowrap;font-family:inherit}
 @keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+/* first-visit guide */
+.navbar-help{margin-left:auto;width:32px;padding:6px 0;font-weight:700}
+.navbar-help + .navbar-reset{margin-left:0}
+.tour{position:fixed;inset:0;z-index:250;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;padding:24px}
+.tour[hidden]{display:none}
+.tour-card{background:var(--bg-primary);border-radius:16px;padding:22px;width:min(440px,100%);box-shadow:0 20px 60px rgba(0,0,0,.3);animation:toastIn .25s ease}
+.tour-step{font-size:12px;font-weight:600;color:var(--accent);margin-bottom:4px}
+.tour-title{font-size:20px;line-height:1.3;margin-bottom:8px}
+.tour-text{color:var(--text-secondary);font-size:15px}
+.tour-dots{display:flex;gap:6px;margin:16px 0}
+.tour-dots i{width:8px;height:8px;border-radius:50%;background:var(--border)}
+.tour-dots i.on{background:var(--accent);width:20px;border-radius:4px}
+.tour-actions{display:flex;gap:8px;align-items:center}
+.tour-actions [hidden]{display:none}
+
 @media (max-width:900px){
   .kb-layout{grid-template-columns:1fr}
 }
