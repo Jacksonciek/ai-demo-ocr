@@ -8,7 +8,8 @@
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;background:var(--bg-secondary);color:var(--text-primary);line-height:1.6}
 .app-container{display:flex;min-height:100vh}
 .navbar{position:fixed;top:0;left:0;right:0;height:60px;background:var(--bg-primary);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 24px;z-index:100;gap:12px}
-.navbar-brand{font-size:20px;font-weight:600;white-space:nowrap}
+.navbar-brand{font-size:20px;font-weight:600;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.navbar > :not(.navbar-brand){flex:none}
 .hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-right:4px}
 .hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);margin:5px 0;transition:.3s}
 .sidebar{position:fixed;top:60px;left:0;width:260px;height:calc(100vh - 60px);background:var(--bg-primary);border-right:1px solid var(--border);padding:24px 0;overflow-y:auto;transition:transform .3s ease;z-index:90}
@@ -164,6 +165,10 @@ tbody td:last-child{border-top-right-radius:8px;border-bottom-right-radius:8px}
 }
 @media (max-width:520px){
   .reset-label{display:none}
+}
+@media (max-width:400px){
+  .navbar-brand{font-size:15px}
+  .demo-badge{font-size:9px;padding:2px 6px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}

@@ -62,7 +62,7 @@ async function runOcr(id, btn) {
     const out = document.getElementById('ocrResult');
     if (!out || run !== ocrRun) return;
     out.innerHTML = pages.renderOcrProgress(sample, stage);
-    if (wait) await new Promise((r) => setTimeout(r, wait));
+    if (wait && !document.hidden) await new Promise((r) => setTimeout(r, wait));
   }
 }
 
