@@ -36,18 +36,18 @@ const go = (hash) => { if (location.hash === hash) render(); else location.hash 
 // ---------- chatbot side effects (formerly backend calls) ----------
 function chatAction(action, sc) {
   if (action === 'createReturnTask') {
-    db.tasks.pending.push({ id: uid('t'), type: 'return', title: 'Retur - Barang Rusak (WA)', customer: 'WhatsApp User', date: today(), status: 'pending' });
+    db.tasks.pending.push({ id: uid('t'), type: 'return', title: 'Return - Damaged Item (WA)', customer: 'WhatsApp User', date: today(), status: 'pending' });
     save();
-    toast('✅ Tiket retur dibuat.', { label: 'Buka Pending Tasks', onClick: () => go('#tasks-pending') });
+    toast('✅ Return ticket created.', { label: 'Open Pending Tasks', onClick: () => go('#tasks-pending') });
   } else if (action === 'createPayment') {
-    db.payments.push({ id: uid('p'), invoiceId: 'INV-2024-005', customer: 'WhatsApp User', amount: 1500000, fileName: 'bukti_tf_wa.jpg', status: 'paid', date: today() });
-    db.ocrInvoices.push({ id: uid('oi'), no: db.ocrInvoices.length + 1, file: 'bukti_tf_wa.jpg', invoiceNo: 'INV-2024-005', date: today(), total: 1500000, status: 'accepted' });
+    db.payments.push({ id: uid('p'), invoiceId: 'INV-2024-005', customer: 'WhatsApp User', amount: 1500000, fileName: 'transfer_receipt.jpg', status: 'paid', date: today() });
+    db.ocrInvoices.push({ id: uid('oi'), no: db.ocrInvoices.length + 1, file: 'transfer_receipt.jpg', invoiceNo: 'INV-2024-005', date: today(), total: 1500000, status: 'accepted' });
     save();
-    toast('💳 Pembayaran tercatat PAID.', { label: 'Buka Documents', onClick: () => go('#documents') });
+    toast('💳 Payment recorded as PAID.', { label: 'Open Documents', onClick: () => go('#documents') });
   } else if (action === 'createFollowup') {
     db.tasks.followup.push({ id: uid('f'), title: sc.question, customer: 'WhatsApp User', date: today() });
     save();
-    toast('🔔 Tiket follow-up dibuat.', { label: 'Buka Follow Up', onClick: () => go('#tasks-followup') });
+    toast('🔔 Follow-up ticket created.', { label: 'Open Follow Up', onClick: () => go('#tasks-followup') });
   }
 }
 
@@ -79,8 +79,8 @@ function mutate(list, id, fn, message) {
 const actions = {
   'toggle-sidebar': () => document.getElementById('sidebar').classList.toggle('open'),
   'reset-demo': () => {
-    if (!confirm('Reset demo? Semua perubahan di browser ini akan dikembalikan ke data awal.')) return;
-    resetStore(); resetChat(); kbIndex = 0; render(); toast('↺ Demo direset ke data awal.');
+    if (!confirm('Reset the demo? All changes in this browser will be restored to the original data.')) return;
+    resetStore(); resetChat(); kbIndex = 0; render(); toast('↺ Demo reset to the original data.');
   },
   'chat-reset': () => resetChat(),
   'open-tour': () => openTour(),
@@ -92,10 +92,10 @@ const actions = {
   'view-doc': (el) => go(`#doc/${encodeURIComponent(el.dataset.id)}`),
   'ocr-accept': (el) => mutate(db.ocrInvoices, el.dataset.id, (r) => { r.status = 'accepted'; }, '✅ OCR invoice accepted.'),
   'ocr-reject': (el) => mutate(db.ocrInvoices, el.dataset.id, (r) => { r.status = 'rejected'; }, '❌ OCR invoice rejected.'),
-  'pay-accept': (el) => mutate(db.payments, el.dataset.id, (p) => { p.status = 'paid'; }, '✅ Pembayaran diterima (paid).'),
-  'pay-reject': (el) => mutate(db.payments, el.dataset.id, (p) => { p.status = 'rejected'; }, '❌ Pembayaran ditolak.'),
-  'doc-accept': (el) => { mutate(db.documents, el.dataset.id, (d) => { d.status = 'ocr-success'; }, '✅ Dokumen diterima.'); go('#documents'); },
-  'doc-reject': (el) => { mutate(db.documents, el.dataset.id, (d) => { d.status = 'rejected'; }, '❌ Dokumen ditolak.'); go('#documents'); },
+  'pay-accept': (el) => mutate(db.payments, el.dataset.id, (p) => { p.status = 'paid'; }, '✅ Payment accepted (paid).'),
+  'pay-reject': (el) => mutate(db.payments, el.dataset.id, (p) => { p.status = 'rejected'; }, '❌ Payment rejected.'),
+  'doc-accept': (el) => { mutate(db.documents, el.dataset.id, (d) => { d.status = 'ocr-success'; }, '✅ Document accepted.'); go('#documents'); },
+  'doc-reject': (el) => { mutate(db.documents, el.dataset.id, (d) => { d.status = 'rejected'; }, '❌ Document rejected.'); go('#documents'); },
   'task-resolve': (el) => mutate(db.tasks.pending, el.dataset.id, (t) => { t.status = 'resolved'; }, '✅ Task resolved'),
   'followup-done': (el) => {
     const i = db.tasks.followup.findIndex((x) => x.id === el.dataset.id);
@@ -140,8 +140,8 @@ window.addEventListener('hashchange', () => { closePdf(); render(); window.scrol
     initTour();
   } catch (err) {
     console.error(err);
-    main.innerHTML = `<div class="card"><div class="card-title">Gagal memuat data demo</div>
+    main.innerHTML = `<div class="card"><div class="card-title">Failed to load demo data</div>
       <div class="card-subtitle">${esc(err.message)}</div>
-      <p>Jalankan lewat web server (mis. <code>npx serve .</code>), bukan dengan membuka file langsung.</p></div>`;
+      <p>Run it through a web server (e.g. <code>npx serve .</code>) instead of opening the file directly.</p></div>`;
   }
 })();

@@ -1,90 +1,90 @@
-# AI OCR Suite — Flow Demo
+# AI OCR Suite — Demo Flow
 
-## Ringkasan
+## Overview
 
-AI OCR Suite adalah dashboard admin untuk toko online yang menggabungkan tiga kemampuan AI dalam satu alur kerja:
+AI OCR Suite is an admin dashboard for an online store that brings three AI capabilities into one workflow:
 
-1. **Chatbot RAG via WhatsApp:** menjawab pertanyaan pelanggan berdasarkan dokumen toko (katalog, kebijakan retur, panduan pembayaran, FAQ) dan selalu menyertakan sumber dokumen beserta halamannya.
-2. **OCR dokumen:** mengekstrak data penting (nomor invoice, tanggal, pelanggan, total) dari invoice, struk, dan bukti transfer.
-3. **Otomasi customer service:** percakapan di chatbot langsung menjadi pekerjaan admin, misalnya tiket retur, verifikasi pembayaran, atau tiket follow-up untuk pertanyaan yang perlu ditangani manusia.
+1. **RAG chatbot on WhatsApp:** answers customer questions from the store's own documents (catalog, return policy, payment guide, FAQ), always citing the source document and page.
+2. **Document OCR:** extracts key data (invoice number, date, customer, total) from invoices, store receipts, and transfer receipts.
+3. **Customer service automation:** chatbot conversations turn directly into admin work, such as return tickets, payment verification, or follow-up tickets for questions that need a human.
 
-Versi aslinya memakai OpenAI API dan backend. Versi yang dipublikasikan adalah **demo interaktif**: pengunjung memilih skenario yang sudah disiapkan, tanpa perlu login, API key, atau upload file.
+The original version runs on the OpenAI API and a backend. The published version is an **interactive demo**: visitors pick prepared scenarios. No login, API key, or file upload is needed.
 
-## Alur besar
+## Big picture
 
 ```
-Pelanggan (WhatsApp)
+Customer (WhatsApp)
       ↓
-AI Chatbot (membaca knowledge base)
+AI Chatbot (reads the knowledge base)
       ↓
-├─ Pertanyaan umum      → jawaban + sumber dokumen (RAG)
-├─ Retur barang         → tiket masuk ke Pending Tasks
-├─ Bukti pembayaran     → AI OCR verifikasi → invoice jadi PAID
-└─ Permintaan khusus    → tiket masuk ke Follow Up (ditangani manusia)
+├─ General question   → answer + source document (RAG)
+├─ Return request     → ticket in Pending Tasks
+├─ Payment proof      → AI OCR verification → invoice marked PAID
+└─ Special request    → ticket in Follow Up (handled by a human)
 ```
 
-## Panduan saat pertama masuk
+## First-visit guide
 
-Saat pertama kali dibuka, muncul panduan singkat (beberapa langkah, tombol **Next**) yang menjelaskan isi website. Panduan bisa dilewati dengan **Skip** dan dibuka lagi kapan saja lewat tombol **?** di navbar.
+On the first visit, a short guide appears: several steps with a **Next** button explaining what the site does. Visitors can **Skip** it and reopen it any time with the **?** button in the navbar.
 
-## Skenario demo (urutan yang disarankan, ±5 menit)
+## Demo script (suggested order, about 5 minutes)
 
-### 1. Dashboard: gambaran umum
-- Tunjukkan KPI: total dokumen, dokumen yang sudah diproses, pending tasks, dan pembayaran yang belum diverifikasi.
-- Angka-angka ini akan berubah setelah skenario chatbot dijalankan.
+### 1. Dashboard: the overview
+- Show the KPIs: total documents, processed documents, pending tasks, and unverified payments.
+- These numbers change after running the chatbot scenarios.
 
-### 2. Knowledge Base: sumber pengetahuan bot
-- Buka menu **Knowledge Base**.
-- Ada 4 dokumen toko: Catalog A, Kebijakan Retur, Panduan Pembayaran, dan FAQ Layanan Pelanggan.
-- Klik salah satu dokumen untuk membaca isinya di viewer.
-- Pesannya: bot hanya menjawab dari dokumen ini, tidak mengarang.
+### 2. Knowledge Base: what the bot knows
+- Open **Knowledge Base**.
+- There are 4 store documents: Catalog A, Return Policy, Payment Guide, and Customer Service FAQ.
+- Click a document to read it in the viewer.
+- Key message: the bot answers only from these documents and doesn't make things up.
 
-### 3. AI Smart Chatbot: inti demo
-Buka menu **AI Smart Chatbot**. Pengunjung memilih pertanyaan dari tombol yang tersedia. Bot menampilkan indikator mengetik, lalu jawabannya muncul bertahap seperti chatbot sungguhan.
+### 3. AI Smart Chatbot: the core of the demo
+Open **AI Smart Chatbot**. Visitors pick a question from the buttons. The bot shows a typing indicator, then the answer appears gradually, like a real chatbot.
 
-| Pertanyaan | Yang ditunjukkan |
+| Question | What it shows |
 |---|---|
-| 🛒 **Tanya Harga**: "Harga Barang A berapa ya?" | Jawaban RAG: Rp 150.000, dengan sumber *Catalog A hal. 3*. Klik **Lihat sumber** untuk membuka PDF tepat di halaman itu. |
-| 📦 **Cara Pesan** | Bot merangkum cara pemesanan dari katalog. |
-| 🔄 **Retur Barang** | Bot menjelaskan syarat retur (rusak atau ukuran salah, maksimal 7 hari) dan meminta foto. Setelah foto dikirim, **tiket retur otomatis dibuat**. |
-| 💰 **Bukti Bayar** | Pelanggan mengirim bukti transfer, AI OCR memverifikasi nominal, lalu invoice INV-2024-005 menjadi **PAID**. |
-| ❓ **Pembayaran Ditolak** | Bot menjelaskan apa yang terjadi kalau nominal tidak cocok. |
-| 🙋 **Custom Order** | Pertanyaan di luar kemampuan bot. Bot mengakui batasnya dan **membuat tiket follow-up** untuk tim support (1x24 jam). |
+| 🛒 **Ask Price**: "How much is Item A?" | RAG answer: Rp 150,000, sourced from *Catalog A p. 3*. Click **View source** to open the PDF at that exact page. |
+| 📦 **How to Order** | The bot summarizes the ordering steps from the catalog. |
+| 🔄 **Return Item** | The bot explains the return rules (damaged or wrong size, within 7 days) and asks for a photo. Once the photo is sent, **a return ticket is created automatically**. |
+| 💰 **Payment Proof** | The customer sends a transfer receipt, AI OCR verifies the amount, and invoice INV-2024-005 becomes **PAID**. |
+| ❓ **Payment Rejected** | The bot explains what happens when the amount doesn't match. |
+| 🙋 **Custom Order** | A question beyond the bot's scope. The bot acknowledges its limit and **creates a follow-up ticket** for the support team (within 24 hours). |
 
-Setelah tiket dibuat, muncul notifikasi dengan tombol pintas ke halaman admin terkait. Tombol **Reset percakapan** memulai chat dari awal.
+After a ticket is created, a notification appears with a shortcut to the related admin page. **Reset chat** starts the conversation over.
 
-### 4. Pending Tasks: tindak lanjut retur
-- Tiket "Retur - Barang Rusak (WA)" dari langkah 3 muncul di sini.
-- Klik **Resolve**, dan status berubah dari *pending* menjadi *resolved*.
+### 4. Pending Tasks: handling the return
+- The "Return - Damaged Item (WA)" ticket from step 3 appears here.
+- Click **Resolve**, and the status changes from *pending* to *resolved*.
 
-### 5. Documents: hasil OCR dan verifikasi pembayaran
-- Tabel hasil OCR invoice menampilkan baris INV-2024-005 yang baru dari chatbot.
-- Bagian Payment Proofs menampilkan pembayaran baru berstatus *paid*.
-- Admin bisa **Accept** atau **Reject** hasil OCR dan bukti bayar secara manual.
-- Klik sebuah dokumen untuk melihat detail dan preview hasil ekstraksi.
+### 5. Documents: OCR results and payment verification
+- The invoice OCR table shows the new INV-2024-005 row from the chatbot.
+- Payment Proofs shows the new payment with status *paid*.
+- Admins can **Accept** or **Reject** OCR results and payment proofs manually.
+- Click a document to see its details and the extraction preview.
 
-### 6. OCR: ekstraksi dokumen
-- Pilih salah satu contoh: invoice, struk toko, atau bukti transfer.
-- Status bergerak *queued → processing → success*, lalu tampil field yang diekstrak (nomor invoice, tanggal, pelanggan, total), tingkat keyakinan (confidence), dan teks lengkap.
-- Klik **Lihat file asli** untuk membandingkan hasil OCR dengan dokumennya.
+### 6. OCR: document extraction
+- Pick a sample: an invoice, a store receipt, or a transfer receipt.
+- The status moves *queued → processing → success*, then shows the extracted fields (invoice number, date, customer, total), the confidence score, and the full text.
+- Click **View original file** to compare the OCR result with the document.
 
-### 7. Follow Up: eskalasi ke manusia
-- Tiket custom order dari chatbot muncul dengan label *needs attention*.
-- Klik **Mark Done** setelah ditangani.
+### 7. Follow Up: escalation to a human
+- The custom order ticket from the chatbot appears with a *needs attention* label.
+- Click **Mark Done** once it's handled.
 
 ### 8. Reset demo
-- Tombol **Reset demo** di navbar mengembalikan semua data ke kondisi awal. Ini berguna sebelum demo berikutnya.
+- The **Reset demo** button in the navbar restores all data to its original state. Use it before the next demo.
 
-## Poin jual (untuk deskripsi portfolio)
+## Selling points (for the portfolio description)
 
-- **Jawaban yang bisa dipertanggungjawabkan:** setiap jawaban chatbot menyertakan sumber dokumen dan halaman, dan sumbernya bisa langsung dibuka.
-- **Bot tahu batasnya:** pertanyaan yang tidak bisa dijawab dialihkan ke manusia, bukan dijawab asal-asalan.
-- **Dari chat langsung jadi pekerjaan:** retur, pembayaran, dan eskalasi otomatis masuk ke panel admin.
-- **OCR untuk dokumen keuangan:** invoice, struk, dan bukti transfer diekstrak lalu dicocokkan dengan invoice.
-- **Satu dashboard:** chatbot, dokumen, OCR, dan tiket dikelola di satu tempat, dengan tampilan responsif untuk desktop dan mobile.
+- **Answers you can verify:** every chatbot answer cites the source document and page, and the source opens in one click.
+- **A bot that knows its limits:** questions it can't answer are escalated to a human instead of guessed.
+- **From chat straight to work:** returns, payments, and escalations land in the admin panel automatically.
+- **OCR for financial documents:** invoices, receipts, and transfer receipts are extracted and matched against invoices.
+- **One dashboard:** chatbot, documents, OCR, and tickets are managed in one place, with a responsive layout for desktop and mobile.
 
-## Catatan demo
+## Demo notes
 
-- Semua dokumen dan data di demo bersifat fiktif.
-- Pertanyaan chatbot dan hasil OCR sudah disiapkan sebelumnya. Versi asli menerima pertanyaan bebas dan file upload, lalu memprosesnya dengan OpenAI API dan backend.
-- Perubahan yang dibuat pengunjung hanya tersimpan di browser masing-masing.
+- All documents and data in the demo are fictional.
+- Chatbot questions and OCR results are prepared in advance. The original version accepts any question and uploaded files, and processes them with the OpenAI API and a backend.
+- Changes visitors make are stored only in their own browser.

@@ -32,7 +32,7 @@ let lastFocus = null;
 export function openPdf({ file, title, page }) {
   const modal = document.getElementById('pdfModal');
   document.getElementById('pdfModalTitle').textContent = `📄 ${title}`;
-  document.getElementById('pdfModalSub').textContent = `${file.split('/').pop()} • halaman ${page || 1}`;
+  document.getElementById('pdfModalSub').textContent = `${file.split('/').pop()} • page ${page || 1}`;
   document.getElementById('pdfModalOpen').href = pdfUrl(file, page);
   setFrame(document.getElementById('pdfModalFrame'), file, page);
   lastFocus = document.activeElement;

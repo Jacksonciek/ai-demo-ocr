@@ -2,6 +2,8 @@
 
 Versi demo **100% frontend dan statis** dari AI OCR Suite: chatbot RAG via WhatsApp, OCR dokumen, verifikasi pembayaran, dan manajemen tiket. Tidak butuh API key, tidak ada backend, dan bisa di-deploy ke Netlify sebagai situs statis.
 
+> Seluruh tampilan website, isi chatbot, dan PDF contoh memakai **bahasa Inggris**.
+
 > **Demo mode.** Pengunjung tidak mengetik bebas. Mereka memilih dari skenario yang sudah disiapkan, lalu melihat cara aplikasinya bekerja. Versi aslinya memakai OpenAI API dan backend.
 
 ## Isi demo
@@ -72,12 +74,12 @@ Semua skenario ada di **`data/demo-scenarios.json`**. Tambahkan objek baru ke ar
 
 ```json
 {
-  "id": "cek-stok",
-  "label": "📦 Cek Stok",
-  "question": "Barang B masih ada stoknya?",
-  "answer": "Menurut **Catalog A (hal. 3)**, Barang B tersedia dengan harga **Rp 250.000**.",
+  "id": "item-b-price",
+  "label": "🏷️ Item B Price",
+  "question": "How much is Item B?",
+  "answer": "According to **Catalog A (p. 3)**, Item B costs **Rp 250,000**.",
   "sources": [
-    { "file": "knowledge/Katalog_Produk_A.pdf", "title": "Catalog A", "page": 3 }
+    { "file": "knowledge/Product_Catalog_A.pdf", "title": "Catalog A", "page": 3 }
   ]
 }
 ```

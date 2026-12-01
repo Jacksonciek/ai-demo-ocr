@@ -2,7 +2,7 @@ export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
 ));
 
-export const fmtIDR = (n) => 'Rp ' + (n || 0).toLocaleString('id-ID');
+export const fmtIDR = (n) => 'Rp ' + (n || 0).toLocaleString('en-US');
 
 export const today = () => new Date().toISOString().split('T')[0];
 
@@ -12,7 +12,7 @@ export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function loadJSON(path) {
   const res = await fetch(path);
-  if (!res.ok) throw new Error(`Gagal memuat ${path} (${res.status})`);
+  if (!res.ok) throw new Error(`Failed to load ${path} (${res.status})`);
   return res.json();
 }
 

@@ -2,12 +2,12 @@
 const KEY = 'ai-ocr-demo:tour-seen';
 
 const steps = [
-  { page: 'dashboard', title: '👋 Selamat datang di AI OCR Suite', text: 'Dashboard admin toko online yang menggabungkan chatbot AI di WhatsApp, OCR dokumen, dan otomasi customer service. Ini versi demo: semua skenario sudah disiapkan, jadi kamu cukup klik.' },
-  { page: 'knowledge', title: '📚 Knowledge Base', text: 'Ini dokumen toko yang dibaca chatbot: katalog, kebijakan retur, panduan pembayaran, dan FAQ. Klik dokumen untuk membacanya.' },
-  { page: 'chatbot', title: '📱 AI Smart Chatbot', text: 'Pilih salah satu pertanyaan di bawah chat. Bot menjawab dari knowledge base, lalu klik "Lihat sumber" untuk membuka PDF tepat di halaman yang dikutip.' },
-  { page: 'chatbot', title: '⚡ Dari chat jadi pekerjaan admin', text: 'Coba "Retur Barang", "Bukti Bayar", atau "Custom Order". Bot otomatis membuat tiket retur, memverifikasi pembayaran dengan OCR, atau meneruskan ke tim support.' },
-  { page: 'tasks-pending', title: '🗂️ Panel admin', text: 'Tiket dari chatbot muncul di Pending Tasks, Follow Up, dan Documents. Di menu OCR kamu juga bisa mencoba ekstraksi invoice, struk, dan bukti transfer.' },
-  { page: 'chatbot', title: '✅ Siap mencoba!', text: 'Tombol "Reset demo" di atas mengembalikan semua data ke awal. Buka panduan ini lagi kapan saja lewat tombol "?".' },
+  { page: 'dashboard', title: '👋 Welcome to AI OCR Suite', text: 'An admin dashboard for an online store that combines an AI chatbot on WhatsApp, document OCR, and customer service automation. This is a demo: every scenario is prepared, so you only need to click.' },
+  { page: 'knowledge', title: '📚 Knowledge Base', text: 'These are the store documents the chatbot reads: a catalog, return policy, payment guide, and FAQ. Click a document to read it.' },
+  { page: 'chatbot', title: '📱 AI Smart Chatbot', text: 'Pick one of the questions below the chat. The bot answers from the knowledge base; click "View source" to open the PDF at the exact page it cites.' },
+  { page: 'chatbot', title: '⚡ From chat to admin work', text: 'Try "Return Item", "Payment Proof", or "Custom Order". The bot creates a return ticket, verifies the payment with OCR, or escalates to the support team automatically.' },
+  { page: 'tasks-pending', title: '🗂️ Admin panel', text: 'Tickets from the chatbot show up in Pending Tasks, Follow Up, and Documents. On the OCR page you can also try extracting an invoice, a store receipt, and a transfer receipt.' },
+  { page: 'chatbot', title: '✅ Ready to try!', text: 'The "Reset demo" button at the top restores all data. Reopen this guide any time with the "?" button.' },
 ];
 
 let i = 0;
@@ -16,11 +16,11 @@ let el = null;
 function render() {
   const s = steps[i];
   if (location.hash !== '#' + s.page) location.hash = '#' + s.page;
-  el.querySelector('.tour-step').textContent = `Langkah ${i + 1} dari ${steps.length}`;
+  el.querySelector('.tour-step').textContent = `Step ${i + 1} of ${steps.length}`;
   el.querySelector('.tour-title').textContent = s.title;
   el.querySelector('.tour-text').textContent = s.text;
   el.querySelector('[data-tour="back"]').hidden = i === 0;
-  el.querySelector('[data-tour="next"]').textContent = i === steps.length - 1 ? 'Mulai' : 'Next →';
+  el.querySelector('[data-tour="next"]').textContent = i === steps.length - 1 ? 'Start' : 'Next →';
   el.querySelector('.tour-dots').innerHTML = steps.map((_, n) => `<i class="${n === i ? 'on' : ''}"></i>`).join('');
 }
 

@@ -12,15 +12,15 @@
   ],
   "tasks": {
     "pending": [
-      { "id": "t1", "type": "return", "title": "Barang Rusak - Item #A123", "customer": "John Doe", "date": "2024-11-09", "status": "pending" },
-      { "id": "t3", "type": "return", "title": "Ukuran Salah", "customer": "Bob Wilson", "date": "2024-11-10", "status": "pending" }
+      { "id": "t1", "type": "return", "title": "Damaged Item - Item #A123", "customer": "John Doe", "date": "2024-11-09", "status": "pending" },
+      { "id": "t3", "type": "return", "title": "Wrong Size", "customer": "Bob Wilson", "date": "2024-11-10", "status": "pending" }
     ],
     "followup": [
       { "id": "f1", "title": "Custom Order Request", "customer": "Michael Chen", "date": "2024-11-08" }
     ]
   },
   "payments": [
-    { "id": "p1", "invoiceId": "INV-2024-001", "customer": "John Doe", "amount": 1500000, "fileName": "bukti_bayar_001.jpg", "status": "unverified", "date": "2024-11-09" },
+    { "id": "p1", "invoiceId": "INV-2024-001", "customer": "John Doe", "amount": 1500000, "fileName": "payment_proof_001.jpg", "status": "unverified", "date": "2024-11-09" },
     { "id": "p3", "invoiceId": "INV-2024-003", "customer": "Bob Wilson", "amount": 850000, "fileName": "payment_123.png", "status": "paid", "date": "2024-11-08" }
   ]
 }

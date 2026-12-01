@@ -1,0 +1,76 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 652 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 20 Tf 50 765 Td (Payment Guide) Tj ET
+BT /F2 14 Tf 50 722 Td (Payment method) Tj ET
+BT /F1 11 Tf 50 697.7 Td (Payment is made by bank transfer for the amount shown on the invoice.) Tj ET
+BT /F2 14 Tf 50 667.75 Td (Payment confirmation) Tj ET
+BT /F1 11 Tf 50 643.45 Td (After transferring, send the transfer receipt as a PDF or image to the Shop Bot WhatsApp) Tj ET
+BT /F1 11 Tf 50 627.5 Td (chat.) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Payment Guide - Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 882 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 20 Tf 50 765 Td (Payment Verification) Tj ET
+BT /F1 11 Tf 70 734 Td (- Transfer receipts are processed automatically with AI OCR.) Tj ET
+BT /F1 11 Tf 70 716.05 Td (- The amount on the receipt is matched against the invoice amount.) Tj ET
+BT /F1 11 Tf 70 698.0999999999999 Td (- If it matches, the invoice status is updated to PAID.) Tj ET
+BT /F1 11 Tf 70 680.1499999999999 Td (- If it does not match, the payment status becomes rejected and an admin checks it) Tj ET
+BT /F1 11 Tf 70 664.1999999999998 Td (manually.) Tj ET
+BT /F1 11 Tf 50 644.2499999999998 Td (If a payment is rejected, send the correct transfer receipt again.) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Payment Guide - Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Title (Payment Guide) /Producer (make-pdfs.mjs) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000001023 00000 n 
+0000001159 00000 n 
+0000002092 00000 n 
+0000002228 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+2298
+%%EOF

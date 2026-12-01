@@ -9,7 +9,7 @@ let busy = false;
 let session = 0;         // bumps on reset so a running answer stops
 let onAction = () => {};
 
-const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reduceMotion = () => document.hidden || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export function initChat(cfg, actionHandler) {
   config = cfg;
@@ -33,18 +33,18 @@ function sourcesHtml(sources) {
   if (!sources || !sources.length) return '';
   return `<div class="wa-sources">${sources.map((s) => `
     <button class="wa-source-btn" data-action="open-source" data-file="${esc(s.file)}" data-title="${esc(s.title)}" data-page="${Number(s.page) || 1}">
-      📄 Lihat sumber: ${esc(s.title)}, hal. ${Number(s.page) || 1}
+      📄 View source: ${esc(s.title)}, p. ${Number(s.page) || 1}
     </button>`).join('')}</div>`;
 }
 
 function chipsHtml() {
   const left = config.scenarios.filter((s) => !used.has(s.id));
-  if (busy && !left.length) return '<div class="wa-templates-label">Bot sedang menjawab…</div>';
+  if (busy && !left.length) return '<div class="wa-templates-label">Shop Bot is replying…</div>';
   if (!left.length) {
-    return `<div class="wa-templates-label">Semua contoh pertanyaan sudah dicoba.</div>
-      <div class="wa-chip-row"><button class="wa-template-btn" data-action="chat-reset">↺ Mulai percakapan baru</button></div>`;
+    return `<div class="wa-templates-label">You have tried all the sample questions.</div>
+      <div class="wa-chip-row"><button class="wa-template-btn" data-action="chat-reset">↺ Start a new conversation</button></div>`;
   }
-  return `<div class="wa-templates-label">${busy ? 'Bot sedang menjawab…' : 'Pilih pertanyaan:'}</div>
+  return `<div class="wa-templates-label">${busy ? 'Shop Bot is replying…' : 'Pick a question:'}</div>
     <div class="wa-chip-row">${left.map((s) => `
       <button class="wa-template-btn" data-action="ask" data-id="${esc(s.id)}" title="${esc(s.question)}" ${busy ? 'disabled' : ''}>${esc(s.label)}</button>`).join('')}
     </div>`;
@@ -53,19 +53,19 @@ function chipsHtml() {
 export function renderChatPage() {
   return `
     <h1 class="page-title">AI Smart Chatbot</h1>
-    <p class="demo-note"><b>Demo mode:</b> pertanyaan dan jawaban sudah disiapkan dari knowledge base. Versi aslinya memakai OpenAI API untuk menjawab pertanyaan bebas.</p>
+    <p class="demo-note"><b>Demo mode:</b> questions and answers are prepared from the knowledge base. The original version uses the OpenAI API to answer any question.</p>
     <div class="wa-simulator">
       <div class="wa-header">
         <strong>Bot Toko • Online</strong>
-        <button class="wa-reset" data-action="chat-reset">↺ Reset percakapan</button>
+        <button class="wa-reset" data-action="chat-reset">↺ Reset chat</button>
       </div>
       <div id="waMessages" class="wa-messages-container" aria-live="polite">
         ${transcript.map((m) => bubble(m.role, m.html)).join('')}
       </div>
       <div class="wa-templates" id="waChips">${chipsHtml()}</div>
       <div class="wa-input-container">
-        <input class="wa-input" placeholder="Demo mode: pilih salah satu pertanyaan di atas" disabled aria-label="Input pesan (nonaktif di demo mode)">
-        <button class="wa-send" disabled aria-label="Kirim">➤</button>
+        <input class="wa-input" placeholder="Demo mode: pick one of the questions above" disabled aria-label="Message input (disabled in demo mode)">
+        <button class="wa-send" disabled aria-label="Send">➤</button>
       </div>
     </div>`;
 }
@@ -118,6 +118,7 @@ async function typeBotMessage(text, extraHtml, token) {
     node.classList.add('caret');
     for (let n = step; n < total; n += step) {
       if (token !== session) return false;
+      if (document.hidden) break; // background tabs throttle timers: finish the text at once
       node.innerHTML = renderRich(segs, n);
       if (n % (step * 6) === 0) scrollBottom();
       await sleep(tick);

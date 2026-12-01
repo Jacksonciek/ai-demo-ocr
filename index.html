@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>AI OCR Suite – Demo</title>
-  <meta name="description" content="Demo statis AI OCR Suite: chatbot RAG, OCR dokumen, dan verifikasi pembayaran dengan skenario yang sudah disiapkan." />
+  <meta name="description" content="Static demo of AI OCR Suite: RAG chatbot, document OCR, and payment verification with prepared scenarios." />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -13,8 +13,8 @@
       <span></span><span></span><span></span>
     </button>
     <div class="navbar-brand">🤖 AI OCR Suite</div>
-    <span class="demo-badge" title="Versi asli memakai OpenAI API dan backend. Demo ini memakai skenario yang sudah disiapkan.">Demo mode</span>
-    <button class="btn btn-secondary btn-sm navbar-help" data-action="open-tour" title="Panduan" aria-label="Buka panduan">?</button>
+    <span class="demo-badge" title="The original version uses the OpenAI API and a backend. This demo uses prepared scenarios.">Demo mode</span>
+    <button class="btn btn-secondary btn-sm navbar-help" data-action="open-tour" title="Guide" aria-label="Open guide">?</button>
     <button class="btn btn-secondary btn-sm navbar-reset" data-action="reset-demo" title="Reset demo">↺<span class="reset-label"> Reset demo</span></button>
   </nav>
 
@@ -45,8 +45,8 @@
           <div class="modal-sub" id="pdfModalSub"></div>
         </div>
         <div style="display:flex;gap:8px;align-items:center">
-          <a class="btn btn-secondary btn-sm" id="pdfModalOpen" target="_blank" rel="noopener">Buka di tab baru ↗</a>
-          <button class="btn btn-secondary btn-sm" data-action="close-pdf" aria-label="Tutup">✕</button>
+          <a class="btn btn-secondary btn-sm" id="pdfModalOpen" target="_blank" rel="noopener">Open in new tab ↗</a>
+          <button class="btn btn-secondary btn-sm" data-action="close-pdf" aria-label="Close">✕</button>
         </div>
       </div>
       <iframe id="pdfModalFrame" class="pdf-frame" title="PDF viewer"></iframe>

@@ -12,23 +12,23 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 759 >>
+<< /Length 751 >>
 stream
 0.85 0.2 0.2 rg
-BT /F2 8 Tf 50 805 Td (DOKUMEN CONTOH UNTUK DEMO - DATA FIKTIF) Tj ET
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
 0 0 0 rg
 0.8 0.8 0.8 RG 50 795 m 545 795 l S
-BT /F2 20 Tf 50 765 Td (STRUK PEMBELIAN - STORE A) Tj ET
-BT /F1 11 Tf 50 726 Td (No. Invoice: INV-2024-003) Tj ET
-BT /F1 11 Tf 50 706.05 Td (Tanggal: 8 November 2024) Tj ET
-BT /F1 11 Tf 50 686.0999999999999 Td (Pelanggan: Bob Wilson) Tj ET
-BT /F2 14 Tf 50 656.1499999999999 Td (Item) Tj ET
-BT /F1 11 Tf 70 633.8499999999999 Td (- Barang A \(Qty: 4\) - Rp 600.000) Tj ET
-BT /F1 11 Tf 70 615.8999999999999 Td (- Barang B \(Qty: 1\) - Rp 250.000) Tj ET
-BT /F2 11 Tf 50 585.9499999999998 Td (Total: Rp 850.000) Tj ET
+BT /F2 20 Tf 50 765 Td (PURCHASE RECEIPT - STORE A) Tj ET
+BT /F1 11 Tf 50 726 Td (Invoice No.: INV-2024-003) Tj ET
+BT /F1 11 Tf 50 706.05 Td (Date: November 8, 2024) Tj ET
+BT /F1 11 Tf 50 686.0999999999999 Td (Customer: Bob Wilson) Tj ET
+BT /F2 14 Tf 50 656.1499999999999 Td (Items) Tj ET
+BT /F1 11 Tf 70 633.8499999999999 Td (- Item A \(Qty: 4\) - Rp 600,000) Tj ET
+BT /F1 11 Tf 70 615.8999999999999 Td (- Item B \(Qty: 1\) - Rp 250,000) Tj ET
+BT /F2 11 Tf 50 585.9499999999998 Td (Total: Rp 850,000) Tj ET
 0.8 0.8 0.8 RG 50 55 m 545 55 l S
 0.45 0.45 0.45 rg
-BT /F1 8 Tf 50 40 Td (Receipt Store A - Halaman 1 dari 1) Tj ET
+BT /F1 8 Tf 50 40 Td (Receipt Store A - Page 1 of 1) Tj ET
 endstream
 endobj
 6 0 obj
@@ -45,10 +45,10 @@ xref
 0000000115 00000 n 
 0000000212 00000 n 
 0000000314 00000 n 
-0000001124 00000 n 
-0000001260 00000 n 
+0000001116 00000 n 
+0000001252 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref
-1332
+1324
 %%EOF

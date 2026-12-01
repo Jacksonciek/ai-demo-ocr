@@ -6,27 +6,27 @@
     "file": "samples/Invoice_2024_001.pdf",
     "matches": ["Invoice_2024_001.pdf"],
     "confidence": 98.5,
-    "fields": { "No. Invoice": "INV-2024-001", "Tanggal": "10 Nov 2024", "Customer": "John Doe", "Total": "Rp 1.500.000" },
+    "fields": { "Invoice No.": "INV-2024-001", "Date": "Nov 10, 2024", "Customer": "John Doe", "Total": "Rp 1,500,000" },
     "text": "Invoice Number: INV-2024-001\nDate: November 10, 2024\nAmount: Rp 1,500,000\nCustomer: John Doe\n\nItems:\n- Product A (Qty: 2) - Rp 500,000\n- Product B (Qty: 1) - Rp 500,000"
   },
   {
     "id": "receipt-store-a",
     "label": "Receipt_Store_A.jpg",
-    "kind": "Struk",
+    "kind": "Store receipt",
     "file": "samples/Receipt_Store_A.pdf",
     "matches": ["Receipt_Store_A.jpg"],
     "confidence": 96.2,
-    "fields": { "No. Invoice": "INV-2024-003", "Tanggal": "8 Nov 2024", "Customer": "Bob Wilson", "Total": "Rp 850.000" },
-    "text": "STRUK PEMBELIAN - STORE A\nNo. Invoice: INV-2024-003\nTanggal: 8 November 2024\nPelanggan: Bob Wilson\n\nItem:\n- Barang A (Qty: 4) - Rp 600.000\n- Barang B (Qty: 1) - Rp 250.000\n\nTotal: Rp 850.000"
+    "fields": { "Invoice No.": "INV-2024-003", "Date": "Nov 8, 2024", "Customer": "Bob Wilson", "Total": "Rp 850,000" },
+    "text": "PURCHASE RECEIPT - STORE A\nInvoice No.: INV-2024-003\nDate: November 8, 2024\nCustomer: Bob Wilson\n\nItems:\n- Item A (Qty: 4) - Rp 600,000\n- Item B (Qty: 1) - Rp 250,000\n\nTotal: Rp 850,000"
   },
   {
-    "id": "bukti-bayar-001",
-    "label": "bukti_bayar_001.jpg",
-    "kind": "Bukti transfer",
-    "file": "samples/Bukti_Bayar_001.pdf",
-    "matches": ["bukti_bayar_001.jpg"],
+    "id": "payment-proof-001",
+    "label": "payment_proof_001.jpg",
+    "kind": "Transfer receipt",
+    "file": "samples/Payment_Proof_001.pdf",
+    "matches": ["payment_proof_001.jpg"],
     "confidence": 97.8,
-    "fields": { "Invoice": "INV-2024-001", "Pengirim": "John Doe", "Nominal": "Rp 1.500.000", "Status": "Cocok dengan invoice" },
-    "text": "BUKTI TRANSFER\nStatus: Berhasil\nPengirim: John Doe\nKeterangan: Pembayaran INV-2024-001\nNominal: Rp 1.500.000\nTanggal: 9 November 2024"
+    "fields": { "Invoice": "INV-2024-001", "Sender": "John Doe", "Amount": "Rp 1,500,000", "Status": "Matches invoice" },
+    "text": "TRANSFER RECEIPT\nStatus: Successful\nSender: John Doe\nReference: Payment for INV-2024-001\nAmount: Rp 1,500,000\nDate: November 9, 2024"
   }
 ]

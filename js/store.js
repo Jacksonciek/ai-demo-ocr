@@ -1,7 +1,7 @@
 // Demo data store: starts from data/seed.json and keeps visitor changes in localStorage.
 import { loadJSON } from './util.js';
 
-const KEY = 'ai-ocr-demo:v1';
+const KEY = 'ai-ocr-demo:v2';
 let seed = null;
 export let db = null;
 

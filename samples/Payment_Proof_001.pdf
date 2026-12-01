@@ -12,28 +12,28 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 5 0 obj
-<< /Length 610 >>
+<< /Length 608 >>
 stream
 0.85 0.2 0.2 rg
-BT /F2 8 Tf 50 805 Td (DOKUMEN CONTOH UNTUK DEMO - DATA FIKTIF) Tj ET
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
 0 0 0 rg
 0.8 0.8 0.8 RG 50 795 m 545 795 l S
-BT /F2 20 Tf 50 765 Td (BUKTI TRANSFER) Tj ET
-BT /F1 11 Tf 50 726 Td (Status: Berhasil) Tj ET
-BT /F1 11 Tf 50 706.05 Td (Pengirim: John Doe) Tj ET
-BT /F1 11 Tf 50 686.0999999999999 Td (Keterangan: Pembayaran INV-2024-001) Tj ET
-BT /F2 11 Tf 50 656.1499999999999 Td (Nominal: Rp 1.500.000) Tj ET
-BT /F1 11 Tf 50 636.1999999999998 Td (Tanggal: 9 November 2024) Tj ET
+BT /F2 20 Tf 50 765 Td (TRANSFER RECEIPT) Tj ET
+BT /F1 11 Tf 50 726 Td (Status: Successful) Tj ET
+BT /F1 11 Tf 50 706.05 Td (Sender: John Doe) Tj ET
+BT /F1 11 Tf 50 686.0999999999999 Td (Reference: Payment for INV-2024-001) Tj ET
+BT /F2 11 Tf 50 656.1499999999999 Td (Amount: Rp 1,500,000) Tj ET
+BT /F1 11 Tf 50 636.1999999999998 Td (Date: November 9, 2024) Tj ET
 0.8 0.8 0.8 RG 50 55 m 545 55 l S
 0.45 0.45 0.45 rg
-BT /F1 8 Tf 50 40 Td (Bukti Transfer - Halaman 1 dari 1) Tj ET
+BT /F1 8 Tf 50 40 Td (Transfer Receipt - Page 1 of 1) Tj ET
 endstream
 endobj
 6 0 obj
 << /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
 endobj
 7 0 obj
-<< /Title (Bukti Transfer) /Producer (make-pdfs.mjs) >>
+<< /Title (Transfer Receipt) /Producer (make-pdfs.mjs) >>
 endobj
 xref
 0 8
@@ -43,8 +43,8 @@ xref
 0000000115 00000 n 
 0000000212 00000 n 
 0000000314 00000 n 
-0000000975 00000 n 
-0000001111 00000 n 
+0000000973 00000 n 
+0000001109 00000 n 
 trailer
 << /Size 8 /Root 1 0 R /Info 7 0 R >>
 startxref

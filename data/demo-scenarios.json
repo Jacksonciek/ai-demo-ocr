@@ -1,73 +1,73 @@
 {
-  "greeting": "Halo! 👋 Saya Bot Toko. Pilih salah satu pertanyaan di bawah untuk melihat cara saya menjawab dari knowledge base.",
+  "greeting": "Hi! 👋 I'm Shop Bot. Pick one of the questions below to see how I answer from the knowledge base.",
   "documents": [
-    { "file": "knowledge/Katalog_Produk_A.pdf", "title": "Catalog A", "pages": 3, "description": "Cara pemesanan dan daftar harga produk." },
-    { "file": "knowledge/Kebijakan_Retur.pdf", "title": "Kebijakan Retur", "pages": 2, "description": "Syarat, batas waktu, dan prosedur retur barang." },
-    { "file": "knowledge/Panduan_Pembayaran.pdf", "title": "Panduan Pembayaran", "pages": 2, "description": "Metode pembayaran dan verifikasi bukti transfer dengan AI OCR." },
-    { "file": "knowledge/FAQ_Layanan_Pelanggan.pdf", "title": "FAQ Layanan Pelanggan", "pages": 2, "description": "Jam layanan, menu cepat, dan eskalasi ke tim support." }
+    { "file": "knowledge/Product_Catalog_A.pdf", "title": "Catalog A", "pages": 3, "description": "How to order and the product price list." },
+    { "file": "knowledge/Return_Policy.pdf", "title": "Return Policy", "pages": 2, "description": "Return conditions, time limit, and procedure." },
+    { "file": "knowledge/Payment_Guide.pdf", "title": "Payment Guide", "pages": 2, "description": "Payment method and AI OCR verification of transfer receipts." },
+    { "file": "knowledge/Customer_Service_FAQ.pdf", "title": "Customer Service FAQ", "pages": 2, "description": "Service hours, quick menu, and escalation to the support team." }
   ],
   "scenarios": [
     {
-      "id": "tanya-harga",
-      "label": "🛒 Tanya Harga",
-      "question": "Harga Barang A berapa ya?",
-      "answer": "Berdasarkan dokumen **Catalog A (hal. 3)**, harga Barang A adalah **Rp 150.000**. Mau sekalian dicek harga barang lain? 😊",
-      "sources": [{ "file": "knowledge/Katalog_Produk_A.pdf", "title": "Catalog A", "page": 3 }]
+      "id": "ask-price",
+      "label": "🛒 Ask Price",
+      "question": "How much is Item A?",
+      "answer": "According to **Catalog A (p. 3)**, Item A costs **Rp 150,000**. Want me to check the price of another item? 😊",
+      "sources": [{ "file": "knowledge/Product_Catalog_A.pdf", "title": "Catalog A", "page": 3 }]
     },
     {
-      "id": "cara-pesan",
-      "label": "📦 Cara Pesan",
-      "question": "Gimana cara pesan barangnya?",
-      "answer": "Pemesanan bisa langsung lewat chat ini ya: sebutkan **nama barang dan jumlahnya**, nanti bot kirim **total harga dan invoice**-nya. Setelah transfer, kirim bukti bayarnya di chat yang sama. 🙌",
-      "sources": [{ "file": "knowledge/Katalog_Produk_A.pdf", "title": "Catalog A", "page": 2 }]
+      "id": "how-to-order",
+      "label": "📦 How to Order",
+      "question": "How do I place an order?",
+      "answer": "You can order right here in this chat: tell me the **item name and quantity**, and I'll send you the **total price and invoice**. After you transfer, send the receipt in the same chat. 🙌",
+      "sources": [{ "file": "knowledge/Product_Catalog_A.pdf", "title": "Catalog A", "page": 2 }]
     },
     {
-      "id": "retur-barang",
-      "label": "🔄 Retur Barang",
-      "question": "Barang saya rusak, mau retur.",
+      "id": "return-item",
+      "label": "🔄 Return Item",
+      "question": "My item arrived damaged, I want to return it.",
       "answer": [
-        "Bisa! Retur berlaku untuk barang **rusak** atau **ukuran salah**, maksimal **7 hari** setelah barang diterima. Mohon kirim foto barangnya ya. 📷",
-        { "user": "[📷 foto_barang.jpg]" },
-        "Terima kasih. Tiket retur telah dibuat dan masuk ke **Pending Tasks**. Admin akan memproses dan mengabari kamu setelah selesai. ✅"
+        "Sure! Returns are accepted for **damaged** or **wrong-size** items, within **7 days** of receiving them. Please send a photo of the item. 📷",
+        { "user": "[📷 item_photo.jpg]" },
+        "Thanks. A return ticket has been created and added to **Pending Tasks**. Our admin will process it and update you once it's done. ✅"
       ],
       "sources": [
-        { "file": "knowledge/Kebijakan_Retur.pdf", "title": "Kebijakan Retur", "page": 1 },
-        { "file": "knowledge/Kebijakan_Retur.pdf", "title": "Kebijakan Retur", "page": 2 }
+        { "file": "knowledge/Return_Policy.pdf", "title": "Return Policy", "page": 1 },
+        { "file": "knowledge/Return_Policy.pdf", "title": "Return Policy", "page": 2 }
       ],
       "action": "createReturnTask"
     },
     {
-      "id": "bukti-bayar",
-      "label": "💰 Bukti Bayar",
-      "question": "Saya sudah transfer, kirim buktinya ke mana?",
+      "id": "payment-proof",
+      "label": "💰 Payment Proof",
+      "question": "I've made the transfer. Where do I send the receipt?",
       "answer": [
-        "Invoice **#INV-2024-005** sebesar **Rp 1.500.000** bisa dikonfirmasi dengan kirim bukti transfer (PDF/gambar) di sini ya.",
-        { "user": "[📄 bukti_tf_wa.jpg]" },
-        "Bukti diterima. Memproses AI OCR... 🔍",
-        "✅ Pembayaran terverifikasi. Nominal cocok dengan invoice, status invoice diperbarui menjadi **PAID**."
+        "Invoice **#INV-2024-005** for **Rp 1,500,000** can be confirmed by sending the transfer receipt (PDF/image) right here.",
+        { "user": "[📄 transfer_receipt.jpg]" },
+        "Receipt received. Processing with AI OCR... 🔍",
+        "✅ Payment verified. The amount matches the invoice, and the invoice status is now **PAID**."
       ],
       "sources": [
-        { "file": "knowledge/Panduan_Pembayaran.pdf", "title": "Panduan Pembayaran", "page": 1 },
-        { "file": "knowledge/Panduan_Pembayaran.pdf", "title": "Panduan Pembayaran", "page": 2 }
+        { "file": "knowledge/Payment_Guide.pdf", "title": "Payment Guide", "page": 1 },
+        { "file": "knowledge/Payment_Guide.pdf", "title": "Payment Guide", "page": 2 }
       ],
       "action": "createPayment"
     },
     {
-      "id": "pembayaran-ditolak",
-      "label": "❓ Pembayaran Ditolak",
-      "question": "Kalau bukti bayar saya ditolak gimana?",
-      "answer": "Kalau nominal di bukti transfer tidak cocok dengan invoice, statusnya jadi **rejected** dan admin akan cek manual. Kamu cukup **kirim ulang bukti transfer yang benar** ya. 🙏",
-      "sources": [{ "file": "knowledge/Panduan_Pembayaran.pdf", "title": "Panduan Pembayaran", "page": 2 }]
+      "id": "payment-rejected",
+      "label": "❓ Payment Rejected",
+      "question": "What happens if my payment proof is rejected?",
+      "answer": "If the amount on the receipt doesn't match the invoice, the status becomes **rejected** and an admin checks it manually. Just **send the correct transfer receipt again**. 🙏",
+      "sources": [{ "file": "knowledge/Payment_Guide.pdf", "title": "Payment Guide", "page": 2 }]
     },
     {
       "id": "custom-order",
       "label": "🙋 Custom Order",
-      "question": "Saya mau custom order 1000 pcs dengan desain sendiri dan nego harga. Bisa?",
+      "question": "I want a custom order of 1,000 pcs with my own design and a negotiated price. Is that possible?",
       "answer": [
-        "🤔 Maaf, permintaan seperti custom order, desain sendiri, dan nego harga grosir perlu ditangani tim kami langsung.",
-        "✅ Tiket follow-up telah dibuat. 👉 Tim support akan menghubungi kamu dalam **1x24 jam**."
+        "🤔 Sorry, requests like custom orders, custom designs, and bulk price negotiation need to be handled by our team directly.",
+        "✅ A follow-up ticket has been created. 👉 Our support team will contact you within **24 hours**."
       ],
-      "sources": [{ "file": "knowledge/FAQ_Layanan_Pelanggan.pdf", "title": "FAQ Layanan Pelanggan", "page": 2 }],
+      "sources": [{ "file": "knowledge/Customer_Service_FAQ.pdf", "title": "Customer Service FAQ", "page": 2 }],
       "action": "createFollowup"
     }
   ]

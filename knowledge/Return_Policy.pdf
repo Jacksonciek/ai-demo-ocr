@@ -1,0 +1,75 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 633 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 20 Tf 50 765 Td (Return Policy) Tj ET
+BT /F2 14 Tf 50 722 Td (Items that can be returned) Tj ET
+BT /F1 11 Tf 70 699.7 Td (- Items that are damaged or defective on arrival.) Tj ET
+BT /F1 11 Tf 70 681.75 Td (- Items in the wrong size.) Tj ET
+BT /F2 14 Tf 50 651.8 Td (Time limit) Tj ET
+BT /F1 11 Tf 50 627.5 Td (Returns must be requested within 7 days after the item is received.) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Return Policy - Page 1 of 2) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 835 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 20 Tf 50 765 Td (Return Procedure) Tj ET
+BT /F1 11 Tf 70 734 Td (- Contact Shop Bot on WhatsApp and choose the Return Item menu.) Tj ET
+BT /F1 11 Tf 70 716.05 Td (- Send a photo of the damaged or defective item.) Tj ET
+BT /F1 11 Tf 70 698.0999999999999 Td (- A return ticket is created automatically and added to the admin Pending Tasks list.) Tj ET
+BT /F1 11 Tf 70 680.1499999999999 Td (- The admin processes the ticket. Its status changes from pending to resolved.) Tj ET
+BT /F1 11 Tf 50 660.1999999999998 Td (The customer is notified once the return ticket has been processed.) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Return Policy - Page 2 of 2) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Title (Return Policy) /Producer (make-pdfs.mjs) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000320 00000 n 
+0000001004 00000 n 
+0000001140 00000 n 
+0000002026 00000 n 
+0000002162 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+2232
+%%EOF

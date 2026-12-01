@@ -1,0 +1,94 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R 10 0 R] /Count 3 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
+endobj
+5 0 obj
+<< /Length 462 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 32 Tf 50 565 Td (Catalog A) Tj ET
+BT /F1 16 Tf 50 508.6 Td (Shop Bot - Product Catalog) Tj ET
+BT /F1 11 Tf 50 481.40000000000003 Td (This catalog explains how to order and lists the prices of Shop Bot products.) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Catalog A - Page 1 of 3) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 804 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 20 Tf 50 765 Td (How to Order) Tj ET
+BT /F1 11 Tf 50 732 Td (Orders are placed directly through the Shop Bot WhatsApp chat.) Tj ET
+BT /F1 11 Tf 70 714.05 Td (- Tell the bot the item name and the quantity you want.) Tj ET
+BT /F1 11 Tf 70 696.0999999999999 Td (- The bot sends the total price and an invoice for the order.) Tj ET
+BT /F1 11 Tf 70 678.1499999999999 Td (- Pay according to the invoice, then send the transfer receipt in the same chat.) Tj ET
+BT /F1 11 Tf 50 658.1999999999998 Td (Full payment instructions are in the Payment Guide document.) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Catalog A - Page 2 of 3) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Length 644 >>
+stream
+0.85 0.2 0.2 rg
+BT /F2 8 Tf 50 805 Td (SAMPLE DOCUMENT FOR DEMO - FICTIONAL DATA) Tj ET
+0 0 0 rg
+0.8 0.8 0.8 RG 50 795 m 545 795 l S
+BT /F2 20 Tf 50 765 Td (Price List) Tj ET
+BT /F1 11 Tf 50 732 Td (Prices are per unit.) Tj ET
+BT /F2 11 Tf 50 702.05 Td (Item A ............................................ Rp 150,000) Tj ET
+BT /F1 11 Tf 50 682.0999999999999 Td (Item B ............................................ Rp 250,000) Tj ET
+BT /F1 11 Tf 50 662.1499999999999 Td (Item C ............................................ Rp 500,000) Tj ET
+0.8 0.8 0.8 RG 50 55 m 545 55 l S
+0.45 0.45 0.45 rg
+BT /F1 8 Tf 50 40 Td (Catalog A - Page 3 of 3) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 9 0 R >>
+endobj
+11 0 obj
+<< /Title (Catalog A) /Producer (make-pdfs.mjs) >>
+endobj
+xref
+0 12
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000128 00000 n 
+0000000225 00000 n 
+0000000327 00000 n 
+0000000840 00000 n 
+0000000976 00000 n 
+0000001831 00000 n 
+0000001967 00000 n 
+0000002662 00000 n 
+0000002799 00000 n 
+trailer
+<< /Size 12 /Root 1 0 R /Info 11 0 R >>
+startxref
+2866
+%%EOF
