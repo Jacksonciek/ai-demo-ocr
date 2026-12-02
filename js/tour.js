@@ -2,7 +2,7 @@
 // and runs one live chatbot example. Shown once; reopen with the "?" button.
 import { ask } from './chat.js';
 
-const KEY = 'ai-ocr-demo:tour-seen';
+const KEY = 'ai-ocr-demo:tour-v2-seen'; // bump when the tour changes so returning visitors see it again
 
 const steps = [
   { page: 'dashboard', target: null, title: '👋 Welcome to AI OCR Suite',
