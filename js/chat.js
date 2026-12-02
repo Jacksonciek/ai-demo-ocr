@@ -56,7 +56,7 @@ export function renderChatPage() {
     <p class="demo-note"><b>Demo mode:</b> questions and answers are prepared from the knowledge base. The original version uses the OpenAI API to answer any question.</p>
     <div class="wa-simulator">
       <div class="wa-header">
-        <strong>Bot Toko • Online</strong>
+        <strong>Shop Bot • Online</strong>
         <button class="wa-reset" data-action="chat-reset">↺ Reset chat</button>
       </div>
       <div id="waMessages" class="wa-messages-container" aria-live="polite">

@@ -13,8 +13,7 @@
     <button class="hamburger" data-action="toggle-sidebar" aria-label="Menu">
       <span></span><span></span><span></span>
     </button>
-    <div class="navbar-brand">🤖 AI OCR Suite</div>
-    <span class="demo-badge" title="The original version uses the OpenAI API and a backend. This demo uses prepared scenarios.">Demo mode</span>
+    <div class="navbar-brand">🤖 AI OCR Suite <span class="brand-by">| Jacksonciek</span></div>
     <button class="btn btn-secondary btn-sm navbar-help" data-action="open-tour" title="Guide" aria-label="Open guide">?</button>
     <button class="btn btn-secondary btn-sm navbar-reset" data-action="reset-demo" title="Reset demo">↺<span class="reset-label"> Reset demo</span></button>
   </nav>
@@ -33,7 +32,10 @@
       </ul>
     </aside>
 
-    <main class="main-content" id="mainContent"></main>
+    <main class="main-content">
+      <div id="mainContent"></div>
+      <footer class="site-footer">© 2026 Jackson Lawrence. All rights reserved. Licensed for viewing only. No use without written permission.</footer>
+    </main>
   </div>
 
   <!-- PDF source viewer -->
@@ -55,7 +57,10 @@
   </div>
 
   <!-- First-visit guide -->
+  <div class="demo-corner" title="The original version uses the OpenAI API and a backend. This demo uses prepared scenarios."><span class="demo-dot"></span>Demo mode</div>
+
   <div class="tour" id="tour" hidden>
+    <div class="tour-spot" hidden></div>
     <div class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
       <div class="tour-step"></div>
       <h2 class="tour-title" id="tourTitle"></h2>
