@@ -25,7 +25,7 @@ AI Chatbot (reads the knowledge base)
 
 ## First-visit guided tour
 
-On the first visit, an interactive 12-step tour starts automatically. With each **Next**, it moves to the relevant page and spotlights the exact element it explains: the KPIs, the knowledge base documents, the chatbot (where it asks a live example question and shows the cited answer), Pending Tasks, Documents, OCR, and Follow Up. Visitors can go **Back**, **Skip** at any time, and reopen the tour with the **?** button in the navbar. On phones, the explanation appears as a bottom sheet.
+Every time the page is opened or refreshed, an interactive 12-step tour starts automatically. With each **Next**, it moves to the relevant page and spotlights the exact element it explains: the KPIs, the knowledge base documents, the chatbot (where it asks a live example question and shows the cited answer), Pending Tasks, Documents, OCR, and Follow Up. Visitors can go **Back**, **Skip** at any time, and reopen the tour with the **?** button in the navbar. On phones, the explanation appears as a bottom sheet.
 
 A pulsing **Demo mode** badge sits in the bottom-left corner, and every page ends with the copyright notice: "© 2026 Jackson Lawrence. All rights reserved. Licensed for viewing only. No use without written permission."
 

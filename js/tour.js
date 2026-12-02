@@ -1,8 +1,6 @@
-// First-visit guided tour: moves between pages, spotlights the element it explains,
-// and runs one live chatbot example. Shown once; reopen with the "?" button.
+// Guided tour: moves between pages, spotlights the element it explains,
+// and runs one live chatbot example. Shown on every page load; reopen with the "?" button.
 import { ask } from './chat.js';
-
-const KEY = 'ai-ocr-demo:tour-v2-seen'; // bump when the tour changes so returning visitors see it again
 
 const steps = [
   { page: 'dashboard', target: null, title: '👋 Welcome to AI OCR Suite',
@@ -90,7 +88,6 @@ async function show() {
 function close() {
   run++;
   root.hidden = true;
-  try { localStorage.setItem(KEY, '1'); } catch { /* ignore */ }
 }
 
 export function openTour() {
@@ -114,7 +111,5 @@ export function initTour() {
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !root.hidden) close(); });
   window.addEventListener('resize', () => { if (!root.hidden) place(); });
-  let seen = false;
-  try { seen = localStorage.getItem(KEY) === '1'; } catch { /* ignore */ }
-  if (!seen) openTour();
+  openTour();
 }
